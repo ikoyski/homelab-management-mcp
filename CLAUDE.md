@@ -10,6 +10,13 @@ Build a private-homelab discovery and management MCP server. Start with read-onl
 ## Setup documentation
 For end-to-end infrastructure setup, read [docs/setup/README.md](docs/setup/README.md) and follow its linked guides for Proxmox API identity/token setup, Docker/Portainer environments, private CA and Java truststore provisioning, private Config Server configuration, deployment, and authenticated AI-client validation. Keep all actual environment values in private configuration; public docs use placeholders.
 
+## Spring profiles and Config Server bootstrap
+
+- `application.yaml` owns the common application name and restricts the optional `http://localhost:8089` Config Server import to the `default` profile only.
+- `application-homelab.yaml` imports Config Server through the runtime `CONFIG_SERVER_URL` and uses `CONFIG_USER` / `CONFIG_PASSWORD`; never commit live values.
+- The production `Dockerfile` activates `homelab` with `-Dspring.profiles.active=homelab`.
+- Do not reintroduce an `application-local.yaml` profile or let local Config Server settings apply to the homelab deployment.
+
 ## Non-negotiable security rules
 - Never commit credentials, API tokens, SSH keys, encryption keys, real secrets, or sensitive infrastructure configuration.
 - Do not print or return environment-variable values or secret-bearing configuration.

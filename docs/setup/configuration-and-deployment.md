@@ -2,13 +2,12 @@
 
 ## 1. Spring Config Server
 
-The application uses Spring Cloud Config Client. Bootstrap configuration is in \`src/main/resources/application.yaml\` and imports Config Server using:
+The application uses Spring Cloud Config Client with profile-specific bootstrap configuration:
 
-- \`CONFIG_SERVER_URL\`
-- \`CONFIG_USER\`
-- \`CONFIG_PASSWORD\`
+- The `default` profile is for local development. The base `application.yaml` imports the optional local Config Server at `http://localhost:8089` only when `default` is active.
+- The `homelab` profile is used by the production Docker image. `application-homelab.yaml` imports Config Server through `CONFIG_SERVER_URL` and authenticates with `CONFIG_USER` and `CONFIG_PASSWORD`.
 
-The Spring application name is \`homelab-management-mcp\`; configure private application file \`homelab-management-mcp.yaml\`.
+The Dockerfile activates `homelab` using `-Dspring.profiles.active=homelab`. Keep the Config Server application name as `homelab-management-mcp`; configure the private application file `homelab-management-mcp.yaml`.
 
 Keep the Config Server repository private. Never put live endpoints, private IPs, host mappings, central UUIDs, API credentials, certificates, truststores, or passwords in this public repository.
 

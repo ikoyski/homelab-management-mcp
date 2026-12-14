@@ -101,7 +101,7 @@ Start with the [setup overview](docs/setup/README.md), then use the detailed gui
 - [Configuration and deployment](docs/setup/configuration-and-deployment.md) — private Spring Config Server properties, runtime secrets, Docker Compose, health checks, and ingress.
 - [AI client connection and validation](docs/setup/ai-client.md) — OAuth/MCP setup, tested client/provider combinations, and safe connection checks.
 
-The application imports runtime settings from Spring Cloud Config Server. Bootstrap variables are `CONFIG_SERVER_URL`, `CONFIG_USER`, and `CONFIG_PASSWORD`. The private `homelab-management-mcp.yaml` configuration contains the upstream credentials, environment/user allowlists, OAuth resource-server settings, and operational limits. Never put live values in this repository.
+The main `Dockerfile` activates the `homelab` Spring profile. Its `application-homelab.yaml` bootstrap imports Spring Cloud Config Server using `CONFIG_SERVER_URL`, `CONFIG_USER`, and `CONFIG_PASSWORD`. The base `application.yaml` keeps the local development Config Server import at `http://localhost:8089` optional and restricted to the `default` profile. The private `homelab-management-mcp.yaml` configuration contains the upstream credentials, environment/user allowlists, OAuth resource-server settings, and operational limits. Never put live values in this repository.
 
 The service runs as a non-root Docker container. Streamable HTTP MCP listens on container port `8083` at `/mcp`; Actuator uses management port `8082` and must remain private. Do not publish these ports directly to the host. Route only the authenticated MCP endpoint through the intended private network/ingress boundary.
 

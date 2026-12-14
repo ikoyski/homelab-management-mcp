@@ -1,9 +1,13 @@
 spring:
-  config:
-    import: "configserver:${CONFIG_SERVER_URL}"
-  cloud:
-    config:
-      username: ${CONFIG_USER}
-      password: ${CONFIG_PASSWORD}
   application:
     name: homelab-management-mcp
+---
+spring:
+  config:
+    activate:
+      on-profile: default
+    import: "optional:configserver:http://localhost:8089"
+  cloud:
+    config:
+      username: user
+      password: password

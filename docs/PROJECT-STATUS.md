@@ -198,3 +198,42 @@ Read these files before proposing or changing implementation:
 6. Relevant records under `docs/architecture/decisions/` — rationale behind accepted decisions.
 
 Treat this repository as the project source of truth. Conversation history is supplementary and may be incomplete. Verify current code, merged PRs, CI, and actual deployment state before claiming anything changed or passed.
+
+---
+
+## Current homelab deployment addendum — 2026-12-15
+
+This addendum supersedes only the older host-count and deployment notes above where they conflict. The November 2026 client-validation records remain historical evidence for the clients and tests named in those sections.
+
+### Current operator-confirmed state
+
+- The Docker inventory configuration has grown from the five environments described in the November validation to **six configured environments**.
+- A recent all-environment inventory request returned `status: ok` with no collection errors, and the production guest's inventory was included in the successful result.
+- Exact host keys, host-to-guest mappings, Portainer endpoint identities, private addresses and credentials remain in the private Config Server. They are intentionally not repeated in this public repository.
+- The Homelab Management MCP production deployment is now owned by the private `ikoyski/myhomelab` repository under `pve/prod-pve/`; the former utility-host service/tunnel definition is retired. Do not recreate a duplicate on util-pve.
+- The current public resource remains `https://homelab-mcp.ikoyski.top/mcp`, with Webtools Auth as issuer and the separate `homelab.read` authorization boundary.
+
+### What this confirms — and what it does not
+
+The December 15 result confirms that the currently configured six-environment Docker inventory path returned successfully at that time. It does not certify that each host remains healthy now, that all containers are healthy, or that every optional diagnostic is available. Re-run the appropriate read-only inventory and targeted checks when making an operational decision.
+
+The old statements in this file that say “five hosts”, “all five hosts”, “four Agents”, or cite the earlier 43-container baseline describe the historical November validation only. Do not present those values as the current inventory.
+
+### Deployment source of truth
+
+The private homelab repository is the authoritative deployment map for host placement, Compose services, Caddy routes, ports, tunnel ownership, and deployment status:
+
+- `docs/agent-start-here.md`
+- `docs/repository-catalog.md`
+- `pve/prod-pve/README.md`
+- `pve/prod-pve/docker-compose.yaml`
+- `pve/prod-pve/Caddyfile`
+
+The public MCP repository owns the implementation and safe generic setup instructions. Private host mappings, OAuth client identifiers, user allowlists, Proxmox/Portainer credentials, CA certificates, truststores and tunnel tokens must remain in private configuration or protected runtime storage.
+
+### Next validation
+
+- Reconfirm all six configured environment entries through the deployed MCP.
+- Check per-host partial-failure reporting without exposing private host identifiers in public output.
+- Verify container inventory, network inventory and bounded log retrieval as separate tool behaviors.
+- Keep the read-only boundary; no Docker lifecycle, shell, exec or write-capable tools.

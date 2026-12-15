@@ -82,7 +82,7 @@ public class PortainerDockerInventoryAdapter implements DockerInventoryProvider,
             resolutions = resolver.resolveAll();
         } catch (Exception ex) {
             String code = errorCode(ex);
-            log.warn("Portainer endpoint discovery failed errorCode={}", code);
+            log.warn("Portainer endpoint discovery failed errorCode={}", code, ex);
             for (String requestedHost : requestedHosts) {
                 hosts.add(new DockerHost(requestedHost, "unavailable", null, null, collectedAt, code));
                 errors.add(requestedHost + ": " + code);

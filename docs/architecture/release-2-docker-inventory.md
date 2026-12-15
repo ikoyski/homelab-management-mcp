@@ -269,3 +269,11 @@ The combined inventory status is **ok**, **partial**, or **unavailable** based o
 - Direct SSH access, direct Docker socket access, or direct remote Docker TCP access from the MCP.
 - Docker discovery on environments excluded from the private allowlist.
 - Natural-language status thresholds, historical change detection, and short/detailed homelab reporting. These remain a follow-up after Docker support is complete.
+
+---
+
+## Current inventory-count addendum — 2026-12-15
+
+The five-environment counts and CE 2.45.4 validation above describe the historical 2026-11-19 baseline. On 2026-12-15, the operator confirmed that the private homelab Config Server allowlist had been expanded to six configured environments and that an all-environment inventory request returned `status: ok` with no collection errors. The exact host keys, mappings, endpoint identifiers and per-host counts remain private and are not listed here.
+
+For current homelab placement and the production deployment owner, consult the private `ikoyski/myhomelab/docs/agent-start-here.md` and `docs/repository-catalog.md`. Re-run inventory and check the live Portainer Server/Agent versions before relying on this historical compatibility snapshot. Do not treat the previous five-host baseline as the current configured inventory.

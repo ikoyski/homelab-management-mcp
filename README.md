@@ -103,7 +103,7 @@ Start with the [setup overview](docs/setup/README.md), then use the detailed gui
 
 The main `Dockerfile` activates the `homelab` Spring profile. Its `application-homelab.yaml` bootstrap imports Spring Cloud Config Server using `CONFIG_SERVER_URL`, `CONFIG_USER`, and `CONFIG_PASSWORD`. The base `application.yaml` keeps the local development Config Server import at `http://localhost:8089` optional and restricted to the `default` profile. The private `homelab-management-mcp.yaml` configuration contains the upstream credentials, environment/user allowlists, OAuth resource-server settings, and operational limits. Never put live values in this repository.
 
-The service runs as a non-root Docker container. Streamable HTTP MCP listens on container port `8083` at `/mcp`; Actuator uses management port `8082` and must remain private. Do not publish these ports directly to the host. Route only the authenticated MCP endpoint through the intended private network/ingress boundary.
+The service runs as a non-root Docker container. In a generic/example deployment, Streamable HTTP MCP defaults to container port `8083` at `/mcp`; Actuator uses management port `8082` and must remain private. The homelab production deployment overrides the application listener to `8183` while retaining management port `8182`; those live values are defined in the private Config Server and `ikoyski/myhomelab/pve/prod-pve/`. Do not treat example ports as live host mappings or publish management ports publicly. Route only the authenticated MCP endpoint through the intended private network/ingress boundary.
 
 Published image:
 
@@ -137,3 +137,11 @@ Report generation is performed by the AI client when requested; it is not an MCP
 - [Release 2 Docker architecture](docs/architecture/release-2-docker-inventory.md) — Portainer integration and Docker inventory design.
 - [Architecture decisions](docs/architecture/decisions/) — accepted design decisions.
 - [CLAUDE.md](CLAUDE.md) — engineering, security, and repository-continuity instructions for coding agents.
+
+## Homelab deployment context
+
+This repository owns the read-only Homelab Management MCP service. It discovers Proxmox and Docker inventory and performs bounded container diagnostics through Portainer; it does not have infrastructure write, shell or Docker exec tools.
+
+Private deployment owner: `ikoyski/myhomelab`, `pve/prod-pve/`. The private Config Server owns the actual host/environment allowlist, Proxmox/Portainer credentials, permitted central identities and runtime settings. Do not place those values in this public repository.
+
+This repository owns application source and tests. The private homelab repository owns the deployment definition, host assignment, mounts, ingress and operational status. Read `ikoyski/myhomelab/docs/agent-start-here.md` and `docs/repository-catalog.md` there before changing deployment behavior. If the private repository is unavailable, do not guess internal hostnames, addresses, ports, mount paths, secrets or live health. Keep private homelab configuration, credentials, host allowlists, certificates and tunnel tokens out of this repository.

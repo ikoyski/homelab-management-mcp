@@ -111,3 +111,7 @@ The current Homelab MCP source exposes the modern MCP Servlet transport at `/mcp
 - Build and test with Maven and Java 21.
 - Do not claim tests passed unless they were actually run.
 - Do not claim homelab deployment or connectivity unless verified from the homelab.
+
+## Homelab deployment context
+
+Before changing hosting, deployment, ingress or monitoring, read the private `ikoyski/myhomelab` repository's `docs/agent-start-here.md` and `docs/repository-catalog.md`, then inspect the corresponding guest deployment files and live host. This repository owns application code, not the complete homelab runtime definition. Do not infer private host details or claim live health from source/CI alone. Keep private deployment data and credentials out of this repository.

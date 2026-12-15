@@ -103,7 +103,7 @@ Start with the [setup overview](docs/setup/README.md), then use the detailed gui
 
 The main `Dockerfile` activates the `homelab` Spring profile. Its `application-homelab.yaml` bootstrap imports Spring Cloud Config Server using `CONFIG_SERVER_URL`, `CONFIG_USER`, and `CONFIG_PASSWORD`. The base `application.yaml` keeps the local development Config Server import at `http://localhost:8089` optional and restricted to the `default` profile. The private `homelab-management-mcp.yaml` configuration contains the upstream credentials, environment/user allowlists, OAuth resource-server settings, and operational limits. Never put live values in this repository.
 
-The service runs as a non-root Docker container. Streamable HTTP MCP listens on container port `8083` at `/mcp`; Actuator uses management port `8082` and must remain private. Do not publish these ports directly to the host. Route only the authenticated MCP endpoint through the intended private network/ingress boundary.
+The service runs as a non-root Docker container. In a generic/example deployment, Streamable HTTP MCP defaults to container port `8083` at `/mcp`; Actuator uses management port `8082` and must remain private. The homelab production deployment overrides the application listener to `8183` while retaining management port `8182`; those live values are defined in the private Config Server and `ikoyski/myhomelab/pve/prod-pve/`. Do not treat example ports as live host mappings or publish management ports publicly. Route only the authenticated MCP endpoint through the intended private network/ingress boundary.
 
 Published image:
 

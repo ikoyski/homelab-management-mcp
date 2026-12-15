@@ -1,5 +1,8 @@
 # Private configuration and deployment
 
+> **Port context (updated 2026-12-15):** This guide's sample Compose uses `8083` for the MCP application and `8082` for Actuator as generic example defaults. The current homelab production deployment overrides the MCP application listener to `8183` and uses management port `8182`. The private `ikoyski/myhomelab` repository and its Config Server files are authoritative for real host assignments, published management ports, ingress and runtime values. Do not copy sample ports as proof of the live deployment.
+
+
 ## 1. Spring Config Server
 
 The application uses Spring Cloud Config Client with profile-specific bootstrap configuration:

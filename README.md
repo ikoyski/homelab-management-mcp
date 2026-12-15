@@ -137,3 +137,11 @@ Report generation is performed by the AI client when requested; it is not an MCP
 - [Release 2 Docker architecture](docs/architecture/release-2-docker-inventory.md) — Portainer integration and Docker inventory design.
 - [Architecture decisions](docs/architecture/decisions/) — accepted design decisions.
 - [CLAUDE.md](CLAUDE.md) — engineering, security, and repository-continuity instructions for coding agents.
+
+## Homelab deployment context
+
+This repository owns the read-only Homelab Management MCP service. It discovers Proxmox and Docker inventory and performs bounded container diagnostics through Portainer; it does not have infrastructure write, shell or Docker exec tools.
+
+Private deployment owner: `ikoyski/myhomelab`, `pve/prod-pve/`. The private Config Server owns the actual host/environment allowlist, Proxmox/Portainer credentials, permitted central identities and runtime settings. Do not place those values in this public repository.
+
+This repository owns application source and tests. The private homelab repository owns the deployment definition, host assignment, mounts, ingress and operational status. Read `ikoyski/myhomelab/docs/agent-start-here.md` and `docs/repository-catalog.md` there before changing deployment behavior. If the private repository is unavailable, do not guess internal hostnames, addresses, ports, mount paths, secrets or live health. Keep private homelab configuration, credentials, host allowlists, certificates and tunnel tokens out of this repository.

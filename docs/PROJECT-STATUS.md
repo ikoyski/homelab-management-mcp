@@ -2,7 +2,8 @@
 
 > **Purpose:** Canonical continuity record for maintainers and AI coding assistants. Update this file whenever a milestone, architecture decision, validation result, or deployment state changes.
 >
-> **Last updated:** 2026-11-25 (Asia/Manila)
+> **Last full historical status snapshot:** 2026-11-25 (Asia/Manila)  
+**Latest deployment addendum:** 2026-12-15 (Asia/Manila)
 > **Repository:** `ikoyski/homelab-management-mcp`
 > **Current focus:** Post-Release 2 validation, documentation, and maintenance
 

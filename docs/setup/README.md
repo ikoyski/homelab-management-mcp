@@ -13,7 +13,7 @@ Complete these steps in order. Existing deployments can use each guide as an aud
 | Webtools Identity Server | OAuth/OIDC authentication | AI client → Auth |
 | Private Spring Config Server | Credentials and runtime properties | MCP → Config Server |
 | Private CA / Java truststore | TLS trust for private upstreams | MCP JVM validates Proxmox/Portainer |
-| Tunnel / ingress | Protected MCP access | Tunnel → MCP:8083 |
+| Tunnel / ingress | Protected MCP access | Tunnel → MCP application listener defined by the deployment |
 
 The MCP does not need SSH access to guests, does not mount the Docker socket, and does not connect directly to Agents or remote Docker Engines.
 
@@ -57,9 +57,9 @@ Permit only required paths:
 - Portainer Server → local Docker Engine through its documented local connection.
 - Portainer Server → remote Agent listener (commonly TCP 9001) over the private network.
 - AI client → authenticated MCP ingress.
-- Internal monitoring → Actuator port 8082, if required.
+- Internal monitoring → the deployment's configured Actuator/management listener, if required.
 
-Do not expose Proxmox, Portainer, Docker Engine, Agent listener, Config Server, or Actuator publicly. The ingress should route to MCP only. Adapt ports to your environment; do not copy another site's private addresses.
+Do not expose Proxmox, Portainer, Docker Engine, Agent listener, Config Server, or Actuator publicly. The ingress should route to MCP only. Application and management ports differ by deployment; read the private deployment map rather than copying a generic example port or another site's private addresses.
 
 ## Detailed guides
 
@@ -78,8 +78,8 @@ Do not expose Proxmox, Portainer, Docker Engine, Agent listener, Config Server, 
 - [ ] Java truststore preserves public roots and includes private CA certificates.
 - [ ] Config Server returns the correct application configuration.
 - [ ] Only approved Docker host keys and central identities are allowlisted.
-- [ ] Internal health succeeds on port 8082.
-- [ ] Authenticated MCP endpoint works on port 8083; unauthenticated requests are rejected.
+- [ ] Internal health succeeds on the configured Actuator/management port.
+- [ ] The authenticated MCP endpoint works on the configured application port; unauthenticated requests are rejected.
 - [ ] Proxmox and Docker tools return expected data through an authenticated AI client.
 - [ ] Targeted log retrieval works; do not assume redaction removes every secret.
 - [ ] No write-capable tools, Docker socket mounts, or public management-port routes exist.

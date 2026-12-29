@@ -250,13 +250,13 @@ This addendum records the latest private infrastructure architecture update. It 
 - The homelab has split monitoring into a dedicated `monitoring-pve` LXC. The private infrastructure repository defines Prometheus, Grafana Enterprise, Blackbox Exporter, Zipkin, a guest-local Caddy instance and a Portainer Agent there. The operator has confirmed the monitoring guest is deployed and operational. This does **not** by itself prove that its Portainer Agent is registered, that the new guest is included in the MCP's private Docker environment allowlist, or that every probe/trace target is healthy.
 - The separate `ai-pve` guest for Ollama, Open WebUI and n8n is deployed (operator-confirmed). This confirms guest deployment only; do not treat its Docker host integration, Agent registration, address reachability or APIs as verified until firewall, Portainer registration/allowlist and service-level runtime checks are complete.
 - Home Assistant has moved into the existing utility LXC after recovery of its former VM configuration. The former VM is phased out of the active service architecture; whether its Proxmox VM record or source disk has been deleted is outside this repository's evidence. Do not hardcode its old guest as a current application endpoint.
-- n8n belongs in the planned AI guest. There is no separate automation guest in the current target architecture.
+- n8n belongs in the deployed AI guest. There is no separate automation guest in the current target architecture.
 
 ### Inventory and authorization implications
 
 The MCP discovers Proxmox guest inventory from the Proxmox API, so its response reflects what Proxmox currently reports. The application must not hardcode VMIDs, guest names, host keys or addresses to mirror the private infrastructure map.
 
-Docker inventory is a separate Portainer integration. A newly deployed LXC is not automatically a configured/authorized Docker environment merely because its Portainer Agent appears in Compose. The private Config Server must explicitly authorize the intended environment; the Agent must be registered at Portainer and the environment must be present in the MCP server-side allowlist before Docker inventory can include it.
+Docker inventory is a separate Portainer integration. A deployed LXC is not automatically a configured/authorized Docker environment merely because its Portainer Agent is present. The private Config Server must explicitly authorize the intended environment; the Agent must be registered at Portainer and the environment must be present in the MCP server-side allowlist before Docker inventory can include it.
 
 Do not update the historical six-environment November/December inventory figures or claim an updated environment count based only on the architecture plan. Re-run the authenticated, read-only tools and record the actual response, partial failures and time before publishing a current inventory count. Do not copy exact host keys, internal addresses, credentials, or central user UUIDs into this public repository.
 
